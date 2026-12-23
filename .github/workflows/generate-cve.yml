@@ -126,6 +126,9 @@ jobs:
             osv-repo-${{ steps.cache-key.outputs.week }}-
 
       - name: Generate OSV Ubuntu Artifacts
+        env:
+          # Without a limit the Go heap peaks above the runner's memory and the runner is killed.
+          GOMEMLIMIT: 10GiB
         run: |
           echo "=== Generating OSV Artifacts for Ubuntu ==="
           cd $GITHUB_WORKSPACE/fleet/cmd/osv-processor
